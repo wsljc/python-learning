@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>随机名言</title>
+</head>
+<body>
+    <h1>随机名言</h1>
+
+    <p id="quote">点下面的按钮，换一句</p>
+    <button id="btn">换一句</button>
+
+    <script>
+       const quotes = [
+        "先做完，再做好。",
+        "你不需要准备好了才开始。",
+        "记录比记忆可靠。",
+        "慢一点没关系，别停。"
+       ];
+       const saying = document.querySelector("#quote");
+       document.querySelector("button").addEventListener("click",()=> { saying.textContent = quotes[Math.floor(Math.random() * quotes.length)];});
+    </script>
+</body>
+</html>
