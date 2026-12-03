@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>字数统计</title>
+</head>
+<body>
+    <textarea id="text" placeholder="在这里打字...."></textarea>
+    <p>字数：<span id ="count">0</span></p>
+    <script>
+        const text = document.querySelector("#text");
+        const count = document.querySelector("#count");
+
+        text.addEventListener("input", ()=>{
+            const n = text.value.length;
+            count.textContent = n ;
+        });
+
+    </script>
+</body>
+</html>

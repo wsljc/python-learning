@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>清单</title>
+</head>
+<body>
+    <input id="myInput" placeholder="写点什么">
+    <button id="addBtn">添加</button>
+    <ul id="list"></ul>
+    <script>
+        const input = document.querySelector("#myInput");
+        document.querySelector("#addBtn").addEventListener("click", () =>{
+        console.log(input.value);
+        if (input.value === "") {
+            return;
+        }
+        const li = document.createElement("li");
+        li.textContent = input.value;
+        document.querySelector("#list").appendChild(li);
+        input.value = "";
+        });
+    </script>
+</body>
+</html>
