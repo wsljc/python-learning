@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN`">
+<head>
+    <meta charset="UTF-8">
+    <title>list3</title>
+</head>
+<body>
+    <input id="myInput" placeholder="写点什么">
+    <button id="addBtn">添加</button>
+    <ul id="list"></ul>
+    <button id="cleanBtn">清空</button>
+    <span id="info"></span>
+    <script>
+        const input = document.querySelector("#myInput");
+        const btn = document.querySelector("#addBtn");
+        const add = () =>{
+        const text = input.value;
+        if (text === ""){
+            return;
+            }
+        const li = document.createElement("li");
+        li.textContent = text;
+        document.querySelector("#list").appendChild(li);
+        input.value = "";
+        updateCount();
+        };
+        btn.addEventListener("click",() => {
+        add();
+        });
+        input.addEventListener("keydown",(e)=>{
+        if (e.key === "Enter") {
+            add();}
+        });
+        const clean = document.querySelector("#cleanBtn");
+        const list = document.querySelector("#list");
+        clean.addEventListener("click",() =>{
+        list.textContent = "";
+        updateCount();
+        });
+        const info = document.querySelector("#info");
+        const updateCount = () =>{info.textContent = "共"+list.children.length +"条"};
+        list.addEventListener("click",(e) =>{
+            if (e.target.tagName ==="LI") {
+               e.target.remove();
+               updateCount();
+            }
+        });
+    </script>
+</body>
+</html>
