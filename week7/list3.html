@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN`">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <title>list3</title>
@@ -20,8 +20,9 @@
             }
         const li = document.createElement("li");
         li.textContent = text;
-        document.querySelector("#list").appendChild(li);
+        list.appendChild(li);
         input.value = "";
+        save();
         updateCount();
         };
         btn.addEventListener("click",() => {
@@ -36,6 +37,7 @@
         clean.addEventListener("click",() =>{
         list.textContent = "";
         updateCount();
+        save()
         });
         const info = document.querySelector("#info");
         const updateCount = () =>{info.textContent = "共"+list.children.length +"条"};
@@ -43,8 +45,28 @@
             if (e.target.tagName ==="LI") {
                e.target.remove();
                updateCount();
+               save();
             }
         });
+        const save = ()=>{
+        const group = [];
+        for (const li of list.children) {
+        group.push(li.textContent)}
+        localStorage.setItem("items",JSON.stringify(group));
+        };
+        const load = () =>{
+        const remains = localStorage.getItem("items");
+        if (remains === null) {
+            updateCount();
+            return;}
+        for (const text of JSON.parse(remains)){
+        const li2 = document.createElement("li");
+        li2.textContent = text;
+        list.appendChild(li2);};
+        updateCount();
+        };
+        load();
+
     </script>
 </body>
 </html>
