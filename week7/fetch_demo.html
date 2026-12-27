@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>fetch_demo</title>
+</head>
+<body>
+<p id="out"></p>
+
+    <script>
+        fetch("https://api.github.com/users/wsljc")
+            .then(res => res.json())
+            .then(data =>{
+            console.log(data.login);
+            document.querySelector("#out").textContent = data.login +"/"+ data.public_repos;
+            });
+    </script>
+</body>
+</html>
